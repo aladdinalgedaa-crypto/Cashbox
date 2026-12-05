@@ -1,0 +1,50 @@
+{
+  "name": "cashbox-followup-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Windows desktop wrapper for Cashbox Follow-up System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.cashbox.followup",
+    "productName": "منظومة متابعة الخزينة",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "Index.html",
+      "main.js",
+      "package.json",
+      "icon.ico"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Cashbox-Followup-Setup-${version}.${ext}",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "منظومة متابعة الخزينة",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
+    }
+  }
+}
